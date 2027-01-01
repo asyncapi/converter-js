@@ -50,6 +50,9 @@ export function convert(input: string | AsyncAPIDocument, version: AsyncAPIConve
   if (format === 'yaml') {
     return dump(converted, { skipInvalid: true });
   }
+  if (typeof input === 'string') {
+    return JSON.stringify(converted);
+  }
   return converted;
 }
 
@@ -71,6 +74,9 @@ export function convertOpenAPI(input: string | OpenAPIDocument, version: OpenAPI
 
   if (format === "yaml") {
     return dump(convertedAsyncAPI, { skipInvalid: true });
+  }
+  if (typeof input === 'string') {
+    return JSON.stringify(convertedAsyncAPI);
   }
   return convertedAsyncAPI;
 }
