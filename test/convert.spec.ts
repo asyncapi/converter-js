@@ -59,4 +59,4 @@ describe('convert()', () => {
       expect(typeof result).toEqual('string');
       expect(JSON.parse(result).asyncapi).toEqual('3.0.0');
     });
-  });
+});
