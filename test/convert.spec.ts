@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-import { convert } from '../src/convert';
+import { convert, convertOpenAPI } from '../src/convert';
 
 describe('convert()', () => {
   it('should not convert to lowest version', () => {
@@ -22,7 +22,41 @@ describe('convert()', () => {
     let result = convert(input, '2.1.0');
 
     output = JSON.stringify(JSON.parse(output));
-    result = JSON.stringify(JSON.parse(JSON.stringify(result)));
+    result = JSON.stringify(JSON.parse(result));
     expect(output).toEqual(result);
-  });
+      });
+  
+  it('should return a JSON string when the input is a JSON string', () => {
+       const input = JSON.stringify({
+        asyncapi: '2.6.0',
+        info: { title: 'Test', version: '1.0.0' },
+        channels: {},
+      });
+      const result = convert(input, '3.0.0');
+
+      expect(typeof result).toEqual('string');
+      expect(JSON.parse(result).asyncapi).toEqual('3.0.0');
+    });
+
+    it('should return an object when the input is an object', () => {
+      const result: any = convert(
+        { asyncapi: '2.6.0', info: { title: 'Test', version: '1.0.0' }, channels: {} } as any,
+        '3.0.0'
+        );
+      
+      expect(typeof result).toEqual('object');
+      expect(result.asyncapi).toEqual('3.0.0');
+    });
+
+    it('convertOpenAPI should return a JSON string when the input is a JSON string', () => {
+      const input = JSON.stringify({
+        openapi: '3.0.0',
+        info: { title: 'Test', version: '1.0.0' },
+        paths: {},
+      });
+      const result = convertOpenAPI(input, '3.0.0');
+
+      expect(typeof result).toEqual('string');
+      expect(JSON.parse(result).asyncapi).toEqual('3.0.0');
+    });
 });
