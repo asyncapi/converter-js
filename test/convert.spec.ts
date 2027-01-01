@@ -24,7 +24,7 @@ describe('convert()', () => {
     output = JSON.stringify(JSON.parse(output));
     result = JSON.stringify(JSON.parse(result));
     expect(output).toEqual(result);
-    });
+      });
   
   it('should return a JSON string when the input is a JSON string', () => {
        const input = JSON.stringify({
